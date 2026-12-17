@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RakshanBala - Dashboard</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #f4f8fd;
+        }
+
+        .dashboard-container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-header h1 {
+            color: #153665;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-card {
+            background: #fff;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 22px rgba(0,0,0,0.05);
+        }
+
+        .dashboard-card h2 {
+            color: #153665;
+            margin-bottom: 18px;
+        }
+
+        .dashboard-card h3 {
+            margin: 20px 0 12px;
+            color: #24466f;
+        }
+
+        .dashboard-button {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #2478dc;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 5px 5px 5px 0;
+        }
+
+        .dashboard-button:hover {
+            background: #155db4;
+        }
+
+        .danger-button {
+            background: #dc3545;
+        }
+
+        .danger-button:hover {
+            background: #b52a37;
+        }
+
+        .logout-button {
+            background: #e8f1fc;
+            color: #1c5db0;
+        }
+
+        .dashboard-input {
+            width: 100%;
+            max-width: 350px;
+            padding: 13px;
+            border: 1px solid #dce5f0;
+            border-radius: 8px;
+            margin: 6px 0;
+            font-size: 15px;
+        }
+
+        .contact-item,
+        .request-item {
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #e6edf6;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .status-text {
+            color: #2478dc;
+            font-weight: 600;
+            margin: 12px 0;
+        }
+
+        #map {
+            width: 100%;
+            height: 450px;
+            min-height: 450px;
+            border: 2px solid #d5e2ef;
+            border-radius: 12px;
+            margin-top: 15px;
+            background: #e8edf2;
+            z-index: 1;
+        }
+
+        .notice {
+            padding: 13px;
+            background: #fff7df;
+            color: #765400;
+            border-radius: 8px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .empty-message {
+            color: #718096;
+            padding: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-container {
+                padding: 12px;
+            }
+
+            .dashboard-card {
+                padding: 18px;
+            }
+
+            #map {
+                height: 350px;
+                min-height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="{{ url_for('dashboard') }}" class="logo">
+            Rakshan<span>Bala</span>
+        </a>
+
+        <a href="{{ url_for('logout') }}"
+           class="dashboard-button logout-button">
+            Logout
+        </a>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- DASHBOARD HEADER -->
+        <section class="dashboard-header">
+            <div>
+                <h1>Welcome, {{ user_name }}!</h1>
+                <p>Your Personal Safety Dashboard</p>
+            </div>
+        </section>
+
+        <!-- EMERGENCY SOS -->
+        <section class="dashboard-card">
+            <h2>🚨 Emergency SOS</h2>
+
+            <div class="notice">
+                This is a demonstration feature.
+                It records a demo request in the website only.
+                No emergency alert, SMS or phone call will be sent.
+            </div>
+
+            <form action="{{ url_for('sos') }}"
+                  method="POST"
+                  onsubmit="return confirm('Record a DEMO SOS request? No emergency alert will be sent.');">
+
+                <button type="submit" class="dashboard-button danger-button">
+                    Test Demo SOS
+                </button>
+            </form>
+        </section>
+
+        <!-- EMERGENCY CONTACTS -->
+        <section class="dashboard-card">
+            <h2>📞 Emergency Contacts</h2>
+
+            <form action="{{ url_for('add_contact') }}" method="POST">
+
+                <input
+                    type="text"
+                    name="name"
+                    class="dashboard-input"
+                    placeholder="Contact Name"
+                    required
+                    maxlength="80">
+
+                <br>
+
+                <input
+                    type="tel"
+                    name="phone"
+                    class="dashboard-input"
+                    placeholder="Phone Number"
+                    required
+                    maxlength="20">
+
+                <br>
+
+                <button type="submit" class="dashboard-button">
+                    + Add Contact
+                </button>
+            </form>
+
+            <h3>Saved Contacts</h3>
+
+            {% if contacts %}
+                {% for contact in contacts %}
+                    <div class="contact-item">
+                        <div>
+                            <strong>{{ contact.name }}</strong>
+                            <p>{{ contact.phone }}</p>
+                        </div>
+
+                        <form
+                            action="{{ url_for('delete_contact', contact_id=contact.id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Delete this contact?');">
+
+                            <button type="submit"
+                                    class="dashboard-button danger-button">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty-message">No emergency contacts added yet.</p>
+            {% endif %}
+        </section>
+
+        <!-- CURRENT LOCATION AND MAP -->
+        <section class="dashboard-card">
+            <h2>📍 Live Location</h2>
+
+            <p>
+                View your current location on the map.
+                Your browser will ask for location permission.
+            </p>
+
+            <button type="button"
+                    id="location-button"
+                    class="dashboard-button">
+                Show My Current Location
+            </button>
+
+            <p id="location-status" class="status-text">
+                Location has not been requested.
+            </p>
+
+            <div id="map"></div>
+
+            <h3>🚔 Nearby Police Stations</h3>
+
+            <p>
+                Search for mapped police stations within approximately
+                5 kilometres of your current location.
+            </p>
+
+            <button type="button"
+                    id="police-button"
+                    class="dashboard-button">
+                Find Nearby Police Stations
+            </button>
+
+            <p id="police-status" class="status-text">
+                Get your current location first.
+            </p>
+
+            <div id="police-list"></div>
+
+            <p class="empty-message">
+                Police station information is based on OpenStreetMap
+                community data and may be incomplete or outdated.
+                Verify emergency information independently.
+            </p>
+        </section>
+
+        <!-- RECENT SOS REQUESTS -->
+        <section class="dashboard-card">
+            <h2>📋 Recent Demo Requests</h2>
+
+            {% if sos_requests %}
+                {% for item in sos_requests %}
+                    <div class="request-item">
+                        <div>
+                            <strong>{{ item.created_at }}</strong>
+                            <p>{{ item.status }}</p>
+                        </div>
+                        <span>DEMO</span>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty-message">No demo requests recorded.</p>
+            {% endif %}
+        </section>
+
+    </main>
+
+    <footer>
+        <p>RakshanBala © 2026</p>
+        <p>Your Personal Safety Companion</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

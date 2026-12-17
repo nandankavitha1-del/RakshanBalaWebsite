@@ -1,0 +1,496 @@
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #172b4d;
+    background: #ffffff;
+}
+
+/* ==============================
+   NAVBAR
+============================== */
+
+.navbar {
+    min-height: 80px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: white;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #123b78;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #2786ed;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #52627a;
+    font-weight: 600;
+}
+
+.navbar nav a:hover {
+    color: #2786ed;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.login-btn,
+.register-btn,
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-btn {
+    color: #1c5db0;
+}
+
+.register-btn,
+.primary-btn {
+    background: #2478dc;
+    color: white;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+    min-height: 580px;
+    padding: 90px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #f2f8ff, #ffffff);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.tag {
+    color: #2478dc;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 68px);
+    line-height: 1.15;
+    margin: 24px 0;
+    color: #153665;
+}
+
+.hero h1 span {
+    color: #2786ed;
+}
+
+.hero-content p {
+    color: #65748b;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.secondary-btn {
+    border: 1px solid #2478dc;
+    color: #2478dc;
+}
+
+.trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 35px;
+    color: #536b87;
+    font-size: 13px;
+}
+
+/* ==============================
+   HERO VISUAL
+============================== */
+
+.hero-visual {
+    width: 390px;
+    min-height: 390px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5f1ff;
+    border-radius: 50%;
+}
+
+.shield-circle {
+    width: 230px;
+    height: 230px;
+    background: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 15px 50px rgba(30,100,180,0.13);
+}
+
+.shield {
+    font-size: 110px;
+}
+
+.floating-card {
+    position: absolute;
+    bottom: 30px;
+    left: -35px;
+    background: white;
+    padding: 17px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+.floating-card span {
+    font-size: 30px;
+}
+
+.floating-card small {
+    display: block;
+    color: #718096;
+    margin-top: 5px;
+}
+
+/* ==============================
+   FEATURES
+============================== */
+
+.features {
+    padding: 90px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading span {
+    color: #2786ed;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: #718096;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 30px 22px;
+    border: 1px solid #e6edf6;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 35px rgba(30,90,160,0.1);
+}
+
+.feature-icon {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.feature-card p {
+    color: #718096;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* ==============================
+   ABOUT
+============================== */
+
+.about {
+    background: #f1f7ff;
+    padding: 75px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.about h2 {
+    font-size: 34px;
+    margin: 18px 0;
+    max-width: 550px;
+}
+
+.about p {
+    max-width: 600px;
+    color: #68788e;
+    line-height: 1.8;
+}
+
+.about-icon {
+    font-size: 110px;
+}
+
+/* ==============================
+   CONTACT
+============================== */
+
+.contact {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    color: #718096;
+    margin-bottom: 30px;
+}
+
+/* ==============================
+   LOGIN / REGISTER
+============================== */
+
+.auth-container {
+    width: calc(100% - 30px);
+    max-width: 420px;
+    margin: 70px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.auth-container h1 {
+    color: #2478dc;
+    margin-bottom: 25px;
+}
+
+.auth-container h2 {
+    margin-bottom: 12px;
+}
+
+.auth-container form {
+    margin-top: 25px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #dce5f0;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 14px;
+    background: #2478dc;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.auth-container button:hover {
+    background: #155db4;
+}
+
+.auth-container a {
+    color: #2478dc;
+    display: inline-block;
+    margin: 12px;
+    text-decoration: none;
+}
+
+/* ==============================
+   DASHBOARD MAP
+============================== */
+
+#map {
+    width: 100%;
+    height: 450px !important;
+    min-height: 450px;
+    display: block;
+    position: relative;
+    background: #e8edf2;
+    border: 2px solid #d5e2ef;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.leaflet-container {
+    width: 100%;
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+#location-status,
+#police-status {
+    margin: 12px 0;
+    color: #1261a0;
+    font-weight: 600;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    padding: 30px 7%;
+    background: #102d55;
+    color: white;
+    text-align: center;
+    line-height: 2;
+}
+
+footer .logo {
+    color: white;
+}
+
+footer p {
+    color: #c7d8ed;
+    font-size: 13px;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 20px;
+    }
+
+    .navbar nav {
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 65px 7%;
+    }
+
+    .hero-visual {
+        width: min(340px, 90vw);
+        min-height: 340px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 550px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .floating-card {
+        left: 0;
+    }
+
+    .auth-container {
+        margin: 35px auto;
+        padding: 25px 20px;
+    }
+
+    #map {
+        height: 350px !important;
+        min-height: 350px;
+    }
+}
